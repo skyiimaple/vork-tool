@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      name="description"
+      content="Maple's 工具箱 — 本地优先的在线开发工具箱，全部工具在浏览器中运行。"
+    />
+    <link rel="icon" type="image/svg+xml" href="%BASE_URL%maple-toolbox-mark.svg" />
+    <title>Maple's 工具箱</title>
+    <script>
+      try {
+        var saved =
+          localStorage.getItem('shrimp:theme') || localStorage.getItem('vork:theme') || 'system'
+        var prefersDark =
+          window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
+        var isDark = saved === 'dark' || (saved === 'system' && prefersDark)
+        document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light')
+        document.documentElement.classList.toggle('dark', isDark)
+      } catch (e) {
+        /* ignore private mode */
+      }
+    </script>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

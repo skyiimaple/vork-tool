@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <title>Maple's 工具箱 品牌标识</title>
+  <defs>
+    <linearGradient
+      id="maple-toolbox-bg"
+      x1="8"
+      y1="6"
+      x2="56"
+      y2="58"
+      gradientUnits="userSpaceOnUse"
+    >
+      <stop offset="0%" stop-color="#FB923C" />
+      <stop offset="100%" stop-color="#EA580C" />
+    </linearGradient>
+    <linearGradient
+      id="maple-toolbox-lower"
+      x1="32"
+      y1="33"
+      x2="48"
+      y2="52"
+      gradientUnits="userSpaceOnUse"
+    >
+      <stop offset="0%" stop-color="#FFF7ED" />
+      <stop offset="100%" stop-color="#FED7AA" />
+    </linearGradient>
+    <linearGradient
+      id="maple-toolbox-emblem"
+      x1="32"
+      y1="26"
+      x2="32"
+      y2="47"
+      gradientUnits="userSpaceOnUse"
+    >
+      <stop offset="0%" stop-color="#F97316" />
+      <stop offset="100%" stop-color="#C2410C" />
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#maple-toolbox-bg)" />
+  <rect
+    x="2.75"
+    y="2.75"
+    width="58.5"
+    height="58.5"
+    rx="15.25"
+    stroke="#FFFFFF"
+    stroke-opacity="0.22"
+    stroke-width="1.5"
+  />
+  <path
+    d="M24 22.5V17.5C24 15.567 25.567 14 27.5 14H36.5C38.433 14 40 15.567 40 17.5V22.5"
+    stroke="#FFFFFF"
+    stroke-width="3.6"
+    stroke-linecap="round"
+  />
+  <path
+    d="M11 28C11 24.41 13.91 21.5 17.5 21.5H46.5C50.09 21.5 53 24.41 53 28V33.5H11V28Z"
+    fill="#FFFFFF"
+  />
+  <path
+    d="M11 33.5H53V44.5C53 48.09 50.09 51 46.5 51H17.5C13.91 51 11 48.09 11 44.5V33.5Z"
+    fill="url(#maple-toolbox-lower)"
+  />
+  <path d="M11 33.5H53" stroke="#EA580C" stroke-opacity="0.22" stroke-width="1.2" />
+  <path
+    d="M32 25.8L34.8 31.4L42.2 31L38.2 36.2L40.6 38.8L34.4 41.8L33.2 41.6V46.8H30.8V41.6L29.6 41.8L23.4 38.8L25.8 36.2L21.8 31L29.2 31.4L32 25.8Z"
+    fill="url(#maple-toolbox-emblem)"
+  />
+</svg>
