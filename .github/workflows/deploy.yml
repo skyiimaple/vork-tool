@@ -1,0 +1,65 @@
+name: Verify and deploy vork-tool
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+# Pull requests cancel their own stale runs; production deployments queue and never cancel midway.
+concurrency:
+  group: ${{ github.event_name == 'pull_request' && format('ci-{0}', github.ref) || 'vork-tool-production' }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: '22'
+      - name: Install locked dependencies
+        run: |
+          npm install --global pnpm@10.33.3
+          pnpm install --frozen-lockfile
+      - name: Deployment automation tests
+        run: |
+          python3 -m unittest discover -s deploy/automation -p 'test_*.py'
+          bash -n deploy/automation/package-release.sh deploy/automation/receive.sh
+      - name: Lint
+        run: pnpm lint
+      - name: Typecheck
+        run: pnpm typecheck
+      - name: Unit tests
+        run: pnpm test
+      - name: Build
+        run: pnpm build
+      - name: Package release
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        run: |
+          rm -rf "$RUNNER_TEMP/release" "$RUNNER_TEMP/release.tgz"
+          bash deploy/automation/package-release.sh "$GITHUB_SHA" "$RUNNER_TEMP/release"
+          tar --hard-dereference -czf "$RUNNER_TEMP/release.tgz" -C "$RUNNER_TEMP/release" tool REVISION MANIFEST.json
+      - name: Deploy and verify with automatic rollback
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        env:
+          DEPLOY_KEY: ${{ secrets.VORK_TOOL_DEPLOY_KEY }}
+          DEPLOY_HOST: ${{ secrets.VORK_TOOL_DEPLOY_HOST }}
+          DEPLOY_KNOWN_HOSTS: ${{ secrets.VORK_TOOL_DEPLOY_KNOWN_HOSTS }}
+        run: |
+          set -euo pipefail
+          test -n "$DEPLOY_KEY" || { echo 'Missing secret: VORK_TOOL_DEPLOY_KEY' >&2; exit 1; }
+          test -n "$DEPLOY_HOST" || { echo 'Missing secret: VORK_TOOL_DEPLOY_HOST' >&2; exit 1; }
+          test -n "$DEPLOY_KNOWN_HOSTS" || { echo 'Missing secret: VORK_TOOL_DEPLOY_KNOWN_HOSTS' >&2; exit 1; }
+          umask 077
+          key_file="$RUNNER_TEMP/vork-tool-deploy.key"
+          known_hosts="$RUNNER_TEMP/vork-tool-known_hosts"
+          trap 'rm -f "$key_file" "$known_hosts"' EXIT
+          printf '%s\n' "$DEPLOY_KEY" > "$key_file"
+          printf '%s\n' "$DEPLOY_KNOWN_HOSTS" > "$known_hosts"
+          ssh -i "$key_file" -o UserKnownHostsFile="$known_hosts" -o IdentitiesOnly=yes -o BatchMode=yes -o StrictHostKeyChecking=yes -o ConnectTimeout=15 -o ServerAliveInterval=15 -o ServerAliveCountMax=3 "ubuntu@$DEPLOY_HOST" "deploy $GITHUB_SHA" < "$RUNNER_TEMP/release.tgz"
+          printf 'Deployed `%s` to https://tools.vorkweb.cn\n' "${GITHUB_SHA:0:12}" >> "$GITHUB_STEP_SUMMARY"
