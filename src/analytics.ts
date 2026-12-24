@@ -1,4 +1,4 @@
-import { createApiClient } from '@telosia/vork-sdk'
+import axios from 'axios'
 
 export type AnalyticsSite = 'blog' | 'tool' | 'admin'
 
@@ -60,22 +60,21 @@ export function postPageView(event: PageViewEvent) {
   const apiBase = (event.apiBase ?? 'https://api.vorkweb.cn/api/v1').replace(/\/$/, '')
   const headers: Record<string, string> = { 'Content-Type': 'application/json' }
   if (event.accessToken) headers.Authorization = `Bearer ${event.accessToken}`
-  const client = createApiClient(apiBase)
-  void client
-    .request('analytics/events', {
-      method: 'POST',
-      headers,
-      body: JSON.stringify({
+  void axios
+    .post(
+      `${apiBase}/analytics/events`,
+      {
         eventId: crypto.randomUUID(),
         visitorId: event.visitorId,
         site: event.site,
         path: event.path,
         title: event.title.slice(0, 240),
-      }),
-      keepalive: true,
-      credentials: 'omit',
-      referrerPolicy: 'no-referrer',
-    })
+      },
+      {
+        headers,
+        withCredentials: false,
+      },
+    )
     .catch(() => {
       /* Collection must never interrupt the site. */
     })

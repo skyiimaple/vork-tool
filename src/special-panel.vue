@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import axios from 'axios'
 import { computed, onMounted, onUnmounted, ref, watch } from 'vue'
 import {
   VButton,
@@ -87,9 +88,16 @@ async function task(fn: () => Promise<unknown>) {
   }
 }
 async function requestApi(url: string) {
-  const res = await fetch(apiUrl(url), { signal: controller.value?.signal })
-  const envelope = readEnvelope(await res.json())
-  if (!res.ok || !envelope.success) throw new Error(envelope.message || '查询失败')
+  const res = await axios.request({
+    url: apiUrl(url),
+    method: 'GET',
+    signal: controller.value?.signal,
+    validateStatus: () => true,
+  })
+  const envelope = readEnvelope(res.data)
+  if (res.status < 200 || res.status >= 300 || !envelope.success) {
+    throw new Error(envelope.message || '查询失败')
+  }
   return envelope.data
 }
 function network() {

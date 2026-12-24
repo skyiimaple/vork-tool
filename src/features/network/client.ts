@@ -1,4 +1,6 @@
+import axios from 'axios'
 import { apiUrl, readEnvelope } from '../api'
+
 export interface IpLookupResult {
   ip: string
   type: string
@@ -12,6 +14,7 @@ export interface IpLookupResult {
   timezone: string
   utc: string
 }
+
 export interface DnsLookupResult {
   name: string
   status: number
@@ -25,10 +28,15 @@ export async function queryNetwork<T = unknown>(
   signal?: AbortSignal,
 ): Promise<T> {
   const query = new URLSearchParams({ mode, input: input.trim(), type })
-  const response = await fetch(apiUrl(`/api/v1/network/lookup?${query}`), { signal })
-  const envelope = readEnvelope(await response.json().catch(() => null))
+  const response = await axios.request({
+    url: apiUrl(`/api/v1/network/lookup?${query}`),
+    method: 'GET',
+    signal,
+    validateStatus: () => true,
+  })
+  const envelope = readEnvelope(response.data)
   const data: unknown = envelope.data
-  if (!response.ok || !envelope.success) {
+  if (response.status < 200 || response.status >= 300 || !envelope.success) {
     const message =
       envelope &&
       typeof envelope === 'object' &&

@@ -1,4 +1,16 @@
-import type { ApiResult } from '@telosia/vork-sdk'
+export interface ApiResponse<T> {
+  success: boolean
+  message: string
+  msgType: 'text'
+  code: number
+  data: T
+  timestamp: string
+}
+
+export type ApiFailure = ApiResponse<null> & { success: false }
+export type ApiSuccess<T> = ApiResponse<T> & { success: true }
+export type ApiResult<T> = ApiSuccess<T> | ApiFailure
+
 export function readEnvelope(value: unknown): ApiResult<unknown> {
   if (
     !value ||

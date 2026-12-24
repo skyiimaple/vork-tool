@@ -1,3 +1,4 @@
+import axios, { type AxiosResponse } from 'axios'
 import { apiUrl, readEnvelope } from '../api'
 import type { JevRequest } from './request'
 
@@ -39,23 +40,30 @@ export async function evaluateJev(
   request: JevRequest,
   signal?: AbortSignal,
 ): Promise<JevResponse> {
-  let response: Response
+  let response: AxiosResponse<unknown>
   try {
-    response = await fetch(apiUrl('/api/v1/jev/evaluate'), {
+    response = await axios.request({
+      url: apiUrl('/api/v1/jev/evaluate'),
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
         ...(apiKey.trim() ? { Authorization: `Bearer ${apiKey.trim()}` } : {}),
       },
-      body: JSON.stringify(request),
+      data: request,
       signal,
+      validateStatus: () => true,
     })
   } catch (error) {
-    if (error instanceof DOMException && error.name === 'AbortError') throw error
+    if (
+      (error instanceof DOMException && error.name === 'AbortError') ||
+      (axios.isAxiosError(error) && error.code === 'ERR_CANCELED')
+    ) {
+      throw error
+    }
     throw new JevApiError(0, '无法连接本地服务，请确认后端已启动')
   }
-  const envelope = readEnvelope(await response.json().catch(() => null))
-  if (!response.ok || !envelope.success) {
+  const envelope = readEnvelope(response.data)
+  if (response.status < 200 || response.status >= 300 || !envelope.success) {
     const message =
       envelope &&
       typeof envelope === 'object' &&

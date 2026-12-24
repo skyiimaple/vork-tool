@@ -16,9 +16,9 @@
   },
   "dependencies": {
     "@scure/bip39": "^2.4.0",
-    "@telosia/vork-sdk": "1.0.0",
     "@telosia/core": "1.0.0",
     "@vueuse/core": "^13.0.0",
+    "axios": "^1.8.4",
     "bcryptjs": "^3.0.3",
     "bowser": "^2.14.1",
     "cron-parser": "^5.4.0",
