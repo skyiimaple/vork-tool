@@ -2,7 +2,7 @@ import {
   analyzePassword,
   generatePassword as generate,
   type PasswordOptions,
-} from '@telosia/core/password'
+} from '@vorkkit/core/password'
 import { fromCoreResult, type Result } from './result'
 
 export { analyzePassword }

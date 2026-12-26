@@ -4,4 +4,4 @@ export {
   generateMnemonicPhrase,
   validateMnemonicPhrase,
   verifyBcryptHash,
-} from '@telosia/core/crypto'
+} from '@vorkkit/core/crypto'

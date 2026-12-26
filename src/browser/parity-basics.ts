@@ -5,7 +5,7 @@ export {
   numeronym,
   textStats,
   type TextDiffLine,
-} from '@telosia/core/text'
-export { hmacHex } from '@telosia/core/hash'
-export { basicAuthHeader } from '@telosia/core/reference'
-export { chmodInfo, integerToRoman, romanToInteger } from '@telosia/core/convert'
+} from '@vorkkit/core/text'
+export { hmacHex } from '@vorkkit/core/hash'
+export { basicAuthHeader } from '@vorkkit/core/reference'
+export { chmodInfo, integerToRoman, romanToInteger } from '@vorkkit/core/convert'

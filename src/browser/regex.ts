@@ -1,4 +1,4 @@
-import { runRegex as run, type RegexMatch } from '@telosia/core/regex'
+import { runRegex as run, type RegexMatch } from '@vorkkit/core/regex'
 import { fromCoreResult, type Result } from './result'
 
 export type { RegexMatch }

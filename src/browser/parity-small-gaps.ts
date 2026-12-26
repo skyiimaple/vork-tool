@@ -1,2 +1,2 @@
-export { analyzePasswordStrength, generateToken } from '@telosia/core/password'
-export { drawAsciiText } from '@telosia/core/reference'
+export { analyzePasswordStrength, generateToken } from '@vorkkit/core/password'
+export { drawAsciiText } from '@vorkkit/core/reference'

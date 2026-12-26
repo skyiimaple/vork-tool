@@ -1,6 +1,6 @@
-import { parseDateTime, parseTimestamp as parse } from '@telosia/core/timestamp'
-import type { Result as CoreResult } from '@telosia/core/result'
-import type { TimestampResult } from '@telosia/core/timestamp'
+import { parseDateTime, parseTimestamp as parse } from '@vorkkit/core/timestamp'
+import type { Result as CoreResult } from '@vorkkit/core/result'
+import type { TimestampResult } from '@vorkkit/core/timestamp'
 import type { Result } from './result'
 export interface TimeResult {
   iso: string

@@ -5,7 +5,7 @@ import {
   parseQueryParameters as parse,
   type QueryParameter,
   type Radix,
-} from '@telosia/core/encoding'
+} from '@vorkkit/core/encoding'
 import { fromCoreResult, type Result } from './result'
 
 export { encodeUrlComponent }

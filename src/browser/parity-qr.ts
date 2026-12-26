@@ -1,1 +1,1 @@
-export * from '@telosia/core/qr'
+export * from '@vorkkit/core/qr'

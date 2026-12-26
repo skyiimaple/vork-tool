@@ -1,1 +1,1 @@
-export * from '@telosia/core/iban'
+export * from '@vorkkit/core/iban'

@@ -8,4 +8,4 @@ export {
   toNatoAlphabet,
   type CommonEmoji,
   type GitCommand,
-} from '@telosia/core/reference'
+} from '@vorkkit/core/reference'

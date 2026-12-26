@@ -3,5 +3,5 @@ export {
   maskText,
   normalizeEmail,
   type RegexCheatsheetEntry,
-} from '@telosia/core/text'
-export { searchRegexCheatsheet } from '@telosia/core/reference'
+} from '@vorkkit/core/text'
+export { searchRegexCheatsheet } from '@vorkkit/core/reference'

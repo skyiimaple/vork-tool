@@ -1,1 +1,1 @@
-export * from '@telosia/core/docker'
+export * from '@vorkkit/core/docker'

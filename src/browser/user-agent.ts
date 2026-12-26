@@ -1,1 +1,1 @@
-export * from '@telosia/core/user-agent'
+export * from '@vorkkit/core/user-agent'

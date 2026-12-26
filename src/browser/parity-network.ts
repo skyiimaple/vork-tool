@@ -1,1 +1,1 @@
-export { calculateIpv4Subnet, convertIpv4Address, generateMacAddress } from '@telosia/core/network'
+export { calculateIpv4Subnet, convertIpv4Address, generateMacAddress } from '@vorkkit/core/network'

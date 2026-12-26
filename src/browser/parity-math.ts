@@ -1,1 +1,1 @@
-export * from '@telosia/core/math'
+export * from '@vorkkit/core/math'

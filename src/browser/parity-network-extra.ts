@@ -1,1 +1,1 @@
-export { expandIpv4Range, generateIpv6Ula } from '@telosia/core/network'
+export { expandIpv4Range, generateIpv6Ula } from '@vorkkit/core/network'

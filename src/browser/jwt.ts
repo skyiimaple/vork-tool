@@ -1,4 +1,4 @@
-import { decodeJwt as decode } from '@telosia/core/jwt'
+import { decodeJwt as decode } from '@vorkkit/core/jwt'
 import type { Result } from './result'
 export function decodeJwt(input: string): Result<{ header: unknown; payload: unknown }> {
   // This screen inspects untrusted token content; authorization still uses jose in apps/api.

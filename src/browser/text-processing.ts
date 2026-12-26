@@ -1,1 +1,1 @@
-export { convertTextCase, processList, type ListSort, type TextCaseMode } from '@telosia/core/text'
+export { convertTextCase, processList, type ListSort, type TextCaseMode } from '@vorkkit/core/text'

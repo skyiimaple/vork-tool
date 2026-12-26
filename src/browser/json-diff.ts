@@ -1,4 +1,4 @@
-import { diffJson as diff, type JsonChange, type JsonPatch } from '@telosia/core/json'
+import { diffJson as diff, type JsonChange, type JsonPatch } from '@vorkkit/core/json'
 import { fromCoreResult, type Result } from './result'
 
 export type { JsonChange, JsonPatch }

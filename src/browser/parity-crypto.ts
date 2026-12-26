@@ -4,4 +4,4 @@ export {
   generateRsaKeyPair,
   generateTotpSecret,
   totp,
-} from '@telosia/core/crypto'
+} from '@vorkkit/core/crypto'

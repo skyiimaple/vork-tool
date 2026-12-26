@@ -1,1 +1,1 @@
-export * from '@telosia/core/phone'
+export * from '@vorkkit/core/phone'

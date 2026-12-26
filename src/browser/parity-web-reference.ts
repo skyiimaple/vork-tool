@@ -1,1 +1,1 @@
-export * from '@telosia/core/http'
+export * from '@vorkkit/core/http'

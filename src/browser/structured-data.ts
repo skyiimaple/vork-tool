@@ -1,5 +1,5 @@
-import { jsonToYaml as toYaml, yamlToJson as fromYaml } from '@telosia/core/yaml'
-import { jsonToToml as toToml, tomlToJson as fromToml } from '@telosia/core/toml'
+import { jsonToYaml as toYaml, yamlToJson as fromYaml } from '@vorkkit/core/yaml'
+import { jsonToToml as toToml, tomlToJson as fromToml } from '@vorkkit/core/toml'
 import { fromCoreResult, type Result } from './result'
 
 export function yamlToJson(input: string): Result<string> {

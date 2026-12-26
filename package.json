@@ -1,5 +1,5 @@
 {
-  "name": "@vork/tool",
+  "name": "@vork-stack/tool",
   "version": "0.1.0",
   "private": true,
   "type": "module",
@@ -16,7 +16,7 @@
   },
   "dependencies": {
     "@scure/bip39": "^2.4.0",
-    "@telosia/core": "1.0.0",
+    "@vorkkit/core": "1.0.0",
     "@vueuse/core": "^13.0.0",
     "axios": "^1.8.4",
     "bcryptjs": "^3.0.3",
@@ -33,7 +33,7 @@
     "qrcode-generator": "^2.0.4",
     "smol-toml": "^1.9.0",
     "sql-formatter": "^15.9.0",
-    "vork-ui": "npm:vork-ui@1.0.0",
+    "vork-ui": "^1.1.1",
     "vue": "^3.5.0",
     "vue-router": "^4.5.0",
     "yaml": "^2.9.1"

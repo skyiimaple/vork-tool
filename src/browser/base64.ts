@@ -1,4 +1,4 @@
-import { encodeBase64Utf8 as encode, decodeBase64Utf8 as decode } from '@telosia/core/base64'
+import { encodeBase64Utf8 as encode, decodeBase64Utf8 as decode } from '@vorkkit/core/base64'
 import type { Result } from './result'
 export function encodeBase64Utf8(input: string): string {
   return encode(input)

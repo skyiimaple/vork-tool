@@ -1,4 +1,4 @@
-import { generateUuidBatch as generate } from '@telosia/core/uuid'
+import { generateUuidBatch as generate } from '@vorkkit/core/uuid'
 import type { Result } from './result'
 export function generateUuidBatch(count: number): Result<string[]> {
   const result = generate(count)

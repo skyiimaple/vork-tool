@@ -1,7 +1,7 @@
-import { formatYaml as format, yamlToToml as fromYaml } from '@telosia/core/yaml'
-import { tomlToYaml as fromToml } from '@telosia/core/toml'
-import { generateOgTags, generateSvgPlaceholder } from '@telosia/core/reference'
-import { percentOf, percentShare } from '@telosia/core/math'
+import { formatYaml as format, yamlToToml as fromYaml } from '@vorkkit/core/yaml'
+import { tomlToYaml as fromToml } from '@vorkkit/core/toml'
+import { generateOgTags, generateSvgPlaceholder } from '@vorkkit/core/reference'
+import { percentOf, percentShare } from '@vorkkit/core/math'
 import { fromCoreResult, type Result } from './result'
 
 export { generateOgTags, generateSvgPlaceholder, percentOf, percentShare }

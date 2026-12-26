@@ -1,4 +1,4 @@
-import { formatJson as format, minifyJson as minify } from '@telosia/core/json'
+import { formatJson as format, minifyJson as minify } from '@vorkkit/core/json'
 import type { Result } from './result'
 
 // Keep the original screen's localized location hint; parsing/serialization live in core.

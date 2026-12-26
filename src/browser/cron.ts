@@ -1,4 +1,4 @@
-import { analyzeCron as analyze } from '@telosia/core/cron'
+import { analyzeCron as analyze } from '@vorkkit/core/cron'
 import { fromCoreResult, type Result } from './result'
 
 export function analyzeCron(

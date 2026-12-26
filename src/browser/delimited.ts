@@ -2,7 +2,7 @@ import {
   delimitedToJson as toJson,
   jsonToDelimited as toDelimited,
   type Delimiter,
-} from '@telosia/core/csv'
+} from '@vorkkit/core/csv'
 import { fromCoreResult, type Result } from './result'
 
 export type { Delimiter }
