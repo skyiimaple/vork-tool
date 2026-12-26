@@ -9,4 +9,4 @@ pnpm install
 pnpm dev
 ```
 
-开发时 `/api` 代理到 `https://api.vorkweb.cn`。接口类型从 `@telosia/vork-sdk` 引入。页面访问统计由调用方传入 `site`、`path`、`title`、`visitorId`，再通过 `@telosia/vork-sdk` 的通用请求提交。
+开发时 `/api` 代理到 `https://api.vorkweb.cn`。接口请求与类型由本仓库 `src/features/api.ts` 维护，页面访问统计由调用方传入 `site`、`path`、`title`、`visitorId` 后统一提交。
