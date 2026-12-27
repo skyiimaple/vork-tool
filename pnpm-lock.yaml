@@ -11,7 +11,7 @@ importers:
       '@scure/bip39':
         specifier: ^2.4.0
         version: 2.5.0
-      '@telosia/core':
+      '@vorkkit/core':
         specifier: 1.0.0
         version: 1.0.0
       '@vueuse/core':
@@ -63,8 +63,8 @@ importers:
         specifier: ^15.9.0
         version: 15.10.1
       vork-ui:
-        specifier: npm:vork-ui@1.0.0
-        version: 1.0.0(vue@3.5.48(typescript@5.9.3))
+        specifier: ^1.1.4
+        version: 1.1.4(vue@3.5.48(typescript@5.9.3))
       vue:
         specifier: ^3.5.0
         version: 3.5.48(typescript@5.9.3)
@@ -701,10 +701,6 @@ packages:
     peerDependencies:
       vite: ^5.2.0 || ^6 || ^7 || ^8
 
-  '@telosia/core@1.0.0':
-    resolution: {integrity: sha512-SbbLidH7BopYuPMU9/8hUwNWMJsQH97Nxnvwe3rNTgTM7dqXq58R+2Ou6VQtjB67ksfqUnsA8pQ2+AlINh4prA==}
-    engines: {node: '>=22'}
-
   '@types/chai@5.2.3':
     resolution: {integrity: sha512-Mw558oeA9fFbv65/y4mHtXDs9bPnFMZAL/jxdPFUpOHHIXX91mcgEHbS5Lahr+pwZFR8A7GQleRWeI6cGFC2UA==}
 
@@ -852,6 +848,10 @@ packages:
     peerDependenciesMeta:
       typescript:
         optional: true
+
+  '@vorkkit/core@1.0.0':
+    resolution: {integrity: sha512-DqLySe5yI58pqEAP0E/fconDk7OnQg6YA0mcwc7MH9Q4CjdDS/MDrts7PaozU64VsVMcBohDq81qURDSmpGb7Q==}
+    engines: {node: '>=22'}
 
   '@vue/compiler-core@3.5.48':
     resolution: {integrity: sha512-CmXQCSb3UJMwFzkKU1fHj6q/Ab36BsNwfSmeHF1L1DRNVGwkzOhVoIFtNb3oro0E24OoZWKp2mAe/LYi3wPFjg==}
@@ -2038,8 +2038,8 @@ packages:
       jsdom:
         optional: true
 
-  vork-ui@1.0.0:
-    resolution: {integrity: sha512-guNSqukQSlPSxqnASNbxQWpXX8O1knPx9u6g4f/WkH6Bzd7Td40Rorr7SHv4dV7d9/UmQSxwRcdWyzapp1hHIA==}
+  vork-ui@1.1.4:
+    resolution: {integrity: sha512-kvc/yHRbXp/WwpZR/WyBtN+xXJcYi1r2aWYkY8YKXlImc+NjjsR2147kA5TN2XtlS4ZihEYPqkivxOlR2/+wHw==}
     peerDependencies:
       vue: '>=3.5.0'
 
@@ -2545,19 +2545,6 @@ snapshots:
       tailwindcss: 4.3.5
       vite: 7.3.8(@types/node@22.20.8)(jiti@2.7.0)(lightningcss@1.33.0)(yaml@2.9.1)
 
-  '@telosia/core@1.0.0':
-    dependencies:
-      '@scure/bip39': 2.5.0
-      bcryptjs: 3.0.3
-      bowser: 2.15.1
-      cron-parser: 5.10.7
-      ibantools: 4.5.4
-      libphonenumber-js: 1.13.19
-      qrcode-generator: 2.0.4
-      smol-toml: 1.9.1
-      sql-formatter: 15.10.1
-      yaml: 2.9.1
-
   '@types/chai@5.2.3':
     dependencies:
       '@types/deep-eql': 4.0.2
@@ -2750,6 +2737,19 @@ snapshots:
       vscode-uri: 3.2.0
     optionalDependencies:
       typescript: 5.9.3
+
+  '@vorkkit/core@1.0.0':
+    dependencies:
+      '@scure/bip39': 2.5.0
+      bcryptjs: 3.0.3
+      bowser: 2.15.1
+      cron-parser: 5.10.7
+      ibantools: 4.5.4
+      libphonenumber-js: 1.13.19
+      qrcode-generator: 2.0.4
+      smol-toml: 1.9.1
+      sql-formatter: 15.10.1
+      yaml: 2.9.1
 
   '@vue/compiler-core@3.5.48':
     dependencies:
@@ -3947,7 +3947,7 @@ snapshots:
       - tsx
       - yaml
 
-  vork-ui@1.0.0(vue@3.5.48(typescript@5.9.3)):
+  vork-ui@1.1.4(vue@3.5.48(typescript@5.9.3)):
     dependencies:
       vue: 3.5.48(typescript@5.9.3)
 
