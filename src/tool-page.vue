@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, ref, watch } from 'vue'
+import { computed, onMounted, onUnmounted, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import { VButton, VCard, VIcon, VInput, VSelect, VTextarea, type SelectValue } from 'vork-ui'
 import { findTool } from './catalog'
@@ -22,6 +22,7 @@ function reloadTool() {
 }
 
 const copied = ref(false)
+const copiedKey = ref('')
 let generation = 0
 let operation = 0
 
@@ -42,6 +43,8 @@ watch(
     error.value = ''
     values.value = []
     busy.value = false
+    copied.value = false
+    copiedKey.value = ''
     loading.value = !!slug
     if (!slug) return
     try {
@@ -60,7 +63,7 @@ watch(
 
 async function run(index: number) {
   const current = config.value
-  if (!current) return
+  if (!current || !current.actions[index]) return
   const ticket = ++operation
   const page = generation
   busy.value = true
@@ -96,6 +99,17 @@ function clearOutput() {
   ++operation
   busy.value = false
   values.value = values.value.map(() => '')
+  output.value = ''
+  error.value = ''
+  listStats.value = ''
+}
+
+function resetSample() {
+  const current = config.value
+  if (!current) return
+  ++operation
+  busy.value = false
+  values.value = current.fields.map((f) => f.value)
   output.value = ''
   error.value = ''
   listStats.value = ''
@@ -141,36 +155,66 @@ const emojiRows = computed(() => {
   }
 })
 
-function copyValue(value: string) {
-  void navigator.clipboard.writeText(value)
+async function copyValue(value: string, key?: string) {
+  try {
+    await navigator.clipboard.writeText(value)
+    if (key) {
+      copiedKey.value = key
+      setTimeout(() => {
+        if (copiedKey.value === key) copiedKey.value = ''
+      }, 1200)
+    }
+  } catch {
+    // Ignore clipboard rejection in restricted contexts.
+  }
 }
 
 async function copy() {
-  await navigator.clipboard.writeText(output.value)
-  copied.value = true
-  setTimeout(() => (copied.value = false), 1200)
+  if (!output.value) return
+  try {
+    await navigator.clipboard.writeText(output.value)
+    copied.value = true
+    setTimeout(() => (copied.value = false), 1200)
+  } catch {
+    // Ignore clipboard rejection in restricted contexts.
+  }
 }
 
 function updateSelect(index: number, val: SelectValue) {
   values.value[index] = String(val)
 }
+
+function handleRunShortcut(event: KeyboardEvent) {
+  if ((event.metaKey || event.ctrlKey) && event.key === 'Enter' && config.value && !busy.value) {
+    event.preventDefault()
+    void run(0)
+  }
+}
+
+onMounted(() => window.addEventListener('keydown', handleRunShortcut))
+onUnmounted(() => window.removeEventListener('keydown', handleRunShortcut))
 </script>
 
 <template>
-  <router-link to="/" aria-label="返回工具箱" class="tool-back text-sm">
-    <v-icon name="arrow-left" :size="16" />
-    返回工具箱
-  </router-link>
+  <div class="tool-page-top">
+    <router-link to="/" aria-label="返回工具箱" class="tool-back text-sm">
+      <v-icon name="arrow-left" :size="16" />
+      返回工具箱
+    </router-link>
+    <span v-if="config" class="tool-shortcut-hint">⌘ / Ctrl + Enter 快速执行</span>
+  </div>
 
   <template v-if="tool">
     <section class="tool-heading">
-      <span class="category">{{ tool.category }}</span>
-      <h1>{{ tool.name }}</h1>
+      <div class="tool-heading-row">
+        <h1>{{ tool.name }}</h1>
+        <span class="category">{{ tool.category }}</span>
+      </div>
       <p>{{ tool.description }}</p>
     </section>
 
-    <p v-if="loading" role="status">正在加载工具…</p>
-    <div v-else-if="loadError" class="panel">
+    <p v-if="loading" role="status" class="tool-loading">正在加载工具…</p>
+    <div v-else-if="loadError" class="panel space-y-3">
       <p role="alert" class="error">工具加载失败，请刷新页面重试。</p>
       <v-button variant="outline" @click="reloadTool">刷新重试</v-button>
     </div>
@@ -178,6 +222,10 @@ function updateSelect(index: number, val: SelectValue) {
     <div v-else-if="config" class="tool-grid">
       <v-card class="panel">
         <div class="space-y-4">
+          <div class="panel-header">
+            <h2>输入参数</h2>
+            <span class="panel-meta">{{ config.fields.length }} 项</span>
+          </div>
           <label v-for="(field, i) in config.fields" :key="i" class="flex flex-col gap-1.5 text-sm">
             <span>{{ field.label }}</span>
             <v-select
@@ -205,7 +253,8 @@ function updateSelect(index: number, val: SelectValue) {
             >
               {{ busy ? '处理中…' : a.label }}
             </v-button>
-            <v-button variant="outline" @click="clearOutput">清空</v-button>
+            <v-button variant="outline" :disabled="busy" @click="resetSample">重置示例</v-button>
+            <v-button variant="ghost" :disabled="busy" @click="clearOutput">清空</v-button>
           </div>
           <p v-if="error" role="alert" class="error">{{ error }}</p>
         </div>
@@ -215,40 +264,48 @@ function updateSelect(index: number, val: SelectValue) {
         <div class="space-y-4">
           <div class="result-title">
             <h2>输出结果</h2>
-            <v-button variant="outline" :disabled="!output" @click="copy">
-              {{ copied ? '已复制' : '复制结果' }}
-            </v-button>
+            <div class="actions">
+              <v-button
+                v-if="config.preview === 'svg' && output"
+                variant="outline"
+                size="sm"
+                @click="download"
+              >
+                下载 SVG
+              </v-button>
+              <v-button variant="outline" size="sm" :disabled="!output" @click="copy">
+                {{ copied ? '已复制' : '复制结果' }}
+              </v-button>
+            </div>
           </div>
           <div
             v-if="colorPreview"
             aria-label="颜色预览"
-            :style="{
-              backgroundColor: colorPreview,
-              height: '80px',
-              borderRadius: '8px',
-              marginBottom: '16px',
-            }"
+            class="color-preview-swatch"
+            :style="{ backgroundColor: colorPreview }"
           />
-          <v-button v-if="config.preview === 'svg' && output" variant="outline" @click="download">
-            下载 SVG
-          </v-button>
           <div v-if="emojiRows.length" class="actions">
             <v-button
               v-for="item in emojiRows"
               :key="item.emoji"
               variant="outline"
+              size="sm"
               :aria-label="`复制 ${item.name}`"
-              @click="copyValue(item.emoji)"
+              @click="copyValue(item.emoji, item.emoji)"
             >
-              {{ item.emoji }} {{ item.name }}
+              {{ item.emoji }} {{ copiedKey === item.emoji ? '已复制' : item.name }}
             </v-button>
           </div>
           <div v-for="[key, value] in objectRows" :key="key" class="output-row">
-            <strong>{{ key }}</strong>
+            <div class="output-row-head">
+              <strong>{{ key }}</strong>
+              <v-button variant="ghost" size="sm" @click="copyValue(value, key)">
+                {{ copiedKey === key ? '已复制' : `复制 ${key}` }}
+              </v-button>
+            </div>
             <pre>{{ value }}</pre>
-            <v-button variant="outline" @click="copyValue(value)">复制 {{ key }}</v-button>
           </div>
-          <p v-if="listStats" aria-label="列表统计">{{ listStats }}</p>
+          <p v-if="listStats" aria-label="列表统计" class="text-xs">{{ listStats }}</p>
           <v-textarea :model-value="output" readonly aria-label="输出结果" class="output" />
           <iframe v-if="config.preview && output" :srcdoc="output" sandbox="" title="安全预览" />
         </div>
@@ -257,5 +314,5 @@ function updateSelect(index: number, val: SelectValue) {
 
     <special-panel v-else :key="tool.slug" :slug="tool.slug" />
   </template>
-  <p v-else>工具不存在。请返回首页选择。</p>
+  <p v-else class="empty">工具不存在。请返回首页选择。</p>
 </template>
