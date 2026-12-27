@@ -63,8 +63,8 @@ importers:
         specifier: ^15.9.0
         version: 15.10.1
       vork-ui:
-        specifier: ^1.1.4
-        version: 1.1.4(vue@3.5.48(typescript@5.9.3))
+        specifier: ^1.1.5
+        version: 1.1.5(vue@3.5.48(typescript@5.9.3))
       vue:
         specifier: ^3.5.0
         version: 3.5.48(typescript@5.9.3)
@@ -2038,8 +2038,8 @@ packages:
       jsdom:
         optional: true
 
-  vork-ui@1.1.4:
-    resolution: {integrity: sha512-kvc/yHRbXp/WwpZR/WyBtN+xXJcYi1r2aWYkY8YKXlImc+NjjsR2147kA5TN2XtlS4ZihEYPqkivxOlR2/+wHw==}
+  vork-ui@1.1.5:
+    resolution: {integrity: sha512-4rtLvOB4LlcBfmrSpWHQvFrNodDHuripvThKe/pibUsnH9PQWF1tu5EybQbhz5Wbwd+LI52nePClGBAvRPv9VQ==}
     peerDependencies:
       vue: '>=3.5.0'
 
@@ -3947,7 +3947,7 @@ snapshots:
       - tsx
       - yaml
 
-  vork-ui@1.1.4(vue@3.5.48(typescript@5.9.3)):
+  vork-ui@1.1.5(vue@3.5.48(typescript@5.9.3)):
     dependencies:
       vue: 3.5.48(typescript@5.9.3)
 
