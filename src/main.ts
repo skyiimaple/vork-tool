@@ -1,10 +1,20 @@
 import { createApp, nextTick } from 'vue'
+import { loadRemoteIcons } from 'vork-ui'
 import { postPageView, readVisitorId, trackPageViews } from './analytics'
 import { createPinia } from 'pinia'
 import { createRouter, createWebHistory } from 'vue-router'
 import App from './app.vue'
 import './style.css'
 import 'vork-ui/style.css'
+
+const rawAssetsBase = import.meta.env.VITE_ASSETS_BASE_URL
+const assetsBase = (rawAssetsBase === undefined ? 'https://image.vorkweb.cn' : rawAssetsBase)
+  .trim()
+  .replace(/\/+$/, '')
+if (assetsBase && assetsBase !== 'off') {
+  void loadRemoteIcons(`${assetsBase}/icons/manifest.json`).catch(() => {})
+}
+
 const router = createRouter({
   history: createWebHistory(),
   routes: [
